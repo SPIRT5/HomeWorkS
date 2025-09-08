@@ -1,6 +1,9 @@
 package ru.netology;
 
-import ru.netology.config.JavaConfig;
+import ru.netology.PostController;
+import ru.netology.config.SpringConfig;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -18,8 +21,9 @@ public class MainServlet extends HttpServlet {
 
     @Override
     public void init() {
-        // Java Config DI
-        controller = JavaConfig.createController();
+        // Spring DI через аннотационную конфигурацию
+        ApplicationContext context = new AnnotationConfigApplicationContext(SpringConfig.class);
+        controller = context.getBean(PostController.class);
     }
 
     @Override
